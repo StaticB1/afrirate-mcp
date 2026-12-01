@@ -8,7 +8,7 @@ Rates across most of Africa are scattered, inconsistent and often quietly out of
 scrapes central banks and market sources directly; this server puts that in front of an agent —
 and, unlike most rate tools, it tells you when a number is stale instead of pretending otherwise.
 
-Built by [StatoTech Systems](https://statotec.com).
+Built by [Statotech Systems](https://statotec.com). Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=afrirate) as `com.statotec/afrirate-mcp` (entry: `server.json`).
 
 ## Try it — no key needed
 
