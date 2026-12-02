@@ -10,7 +10,7 @@ and, unlike most rate tools, it tells you when a number is stale instead of pret
 
 Built by [Statotech Systems](https://statotec.com). Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=afrirate) as `com.statotec/afrirate-mcp` (entry: `server.json`).
 
-## Try it — no key needed
+## Try it
 
 A hosted instance is running at:
 
@@ -18,11 +18,12 @@ A hosted instance is running at:
 https://mcp.afrirate.statotec.com/mcp
 ```
 
-Point any MCP client that speaks Streamable HTTP at it. **Until 2026-11-20**, when Devpost judging
-ends, there is nothing to sign up for: without a key, each IP address gets the AfriRate Free plan's
-volume, **10 tool calls a minute and 300 a day**. Setup messages such as `initialize` and
-`tools/list` are not counted. **After that, calling a tool needs an AfriRate key**; a Free-plan key
-is enough. Connecting and listing tools still work without one.
+Point any MCP client that speaks Streamable HTTP at it. For now there is nothing to sign up for:
+without a key, each IP address gets the AfriRate Free plan's volume, **10 tool calls a minute and
+300 a day**. Setup messages such as `initialize` and `tools/list` are not counted.
+
+**Planned:** keyless tool calls will end, and calling a tool will then need an AfriRate key. A
+Free-plan key will be enough, and connecting and listing tools will still work without one.
 
 **For more, use your own AfriRate key.** Send it as `Authorization: Bearer ar_…`, or, for clients
 that cannot set headers (claude.ai and ChatGPT connectors), put it on the URL:
