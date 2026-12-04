@@ -18,14 +18,12 @@ A hosted instance is running at:
 https://mcp.afrirate.statotec.com/mcp
 ```
 
-Point any MCP client that speaks Streamable HTTP at it. For now there is nothing to sign up for:
-without a key, each IP address gets the AfriRate Free plan's volume, **10 tool calls a minute and
-300 a day**. Setup messages such as `initialize` and `tools/list` are not counted.
+Point any MCP client that speaks Streamable HTTP at it. **Calling a tool needs an AfriRate API key**;
+a Free-plan key is enough, and it costs nothing at [afrirate.statotec.com/signup](https://afrirate.statotec.com/signup).
+Connecting and listing tools (`initialize`, `tools/list`) still work without one, so a client can show
+what the server does.
 
-**Planned:** keyless tool calls will end, and calling a tool will then need an AfriRate key. A
-Free-plan key will be enough, and connecting and listing tools will still work without one.
-
-**For more, use your own AfriRate key.** Send it as `Authorization: Bearer ar_…`, or, for clients
+**Send your key** as `Authorization: Bearer ar_…`, or, for clients
 that cannot set headers (claude.ai and ChatGPT connectors), put it on the URL:
 `https://mcp.afrirate.statotec.com/mcp?api_key=ar_…`, or in the path, `https://mcp.afrirate.statotec.com/mcp/ar_…`, if a client drops the query. The server answers on that key, so your plan's
 limits apply and the usage shows on your AfriRate account. A key on a URL ends up in logs, so use one
@@ -40,6 +38,7 @@ From the command line — the server is stateless, so a single request needs no 
 ```sh
 curl -s https://mcp.afrirate.statotec.com/mcp \
   -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+  -H 'authorization: Bearer ar_…' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"convert","arguments":{"amount":100,"from":"USD","to":"KES"}}}'
 ```
 
@@ -59,8 +58,8 @@ device remembers its owner, so **☀ New day** starts a fresh conversation that 
 OPENAI_API_KEY=sk-... npm run demo      # then open http://127.0.0.1:4173
 ```
 
-Without a key the device is a keyless caller like any other: 10 tool calls a minute and 300 a day
-from your IP. Set `AFRIRATE_KEY=ar_…` to send your own AfriRate key and be served on your plan.
+Set `AFRIRATE_KEY=ar_…` to send your AfriRate key: the hosted server needs one to call a tool, and
+serves you on your plan.
 
 The model is OpenAI's `gpt-4.1-mini` through the Responses API. Speech in and out uses OpenAI's
 transcription and text-to-speech models. Set `MCP_URL` to point it at a local server instead of the

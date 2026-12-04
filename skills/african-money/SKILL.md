@@ -2,7 +2,7 @@
 name: african-money
 description: Answer money questions about African countries with the AfriRate MCP server - what a transfer home is worth today, which central bank quotes a pair best, whether a price has kept up with inflation, and a morning brief of the user's watched rates. Use when the user asks about exchange rates, sending money, prices or inflation in an African country, or says "tell me when" about a currency.
 license: MIT
-compatibility: Needs the AfriRate MCP server (https://mcp.afrirate.statotec.com/mcp, Streamable HTTP, no key) connected as a tool source.
+compatibility: Needs the AfriRate MCP server (https://mcp.afrirate.statotec.com/mcp, Streamable HTTP, with an AfriRate API key; a free one is enough) connected as a tool source.
 ---
 
 # African money questions, with AfriRate
