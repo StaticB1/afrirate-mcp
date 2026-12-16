@@ -7,7 +7,7 @@ compatibility: Needs the AfriRate MCP server (https://mcp.afrirate.statotec.com/
 
 # African money questions, with AfriRate
 
-AfriRate publishes official exchange rates, inflation and central-bank gold prices for 47 African countries,
+AfriRate publishes official exchange rates, inflation and central-bank gold prices for 48 African countries,
 taken from each central bank. The MCP server gives you 10 tools. This skill covers four questions people ask
 out loud, and the order to call the tools in so the answer is right and honest.
 
