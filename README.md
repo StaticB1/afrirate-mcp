@@ -1,7 +1,7 @@
 # AfriRate MCP
 
 An [MCP](https://modelcontextprotocol.io) server that gives AI agents live exchange rates,
-inflation figures and central-bank gold prices for **48 African countries**, sourced from
+inflation figures and central-bank gold prices for **49 African countries**, sourced from
 [AfriRate](https://afrirate.statotec.com).
 
 Rates across most of Africa are scattered, inconsistent and often quietly out of date. AfriRate
@@ -96,7 +96,7 @@ honesty rules: dates, data age, single-source pairs and rate limits.
 
 | Tool | What it does |
 | --- | --- |
-| `list_countries` | The 48 covered countries, with ISO codes and source counts |
+| `list_countries` | The 49 covered countries, with ISO codes and source counts |
 | `list_currencies` | Every currency quoted, with symbol and precision |
 | `get_rate` | Latest rates for one country, or one pair across every source |
 | `get_inflation` | MoM / YoY / CPI, split food vs non-food where published |
