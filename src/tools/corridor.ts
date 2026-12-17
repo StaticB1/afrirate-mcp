@@ -83,7 +83,7 @@ export function registerCorridorTool(server: McpServer, client: AfriRateClient):
       description:
         'Compare the same currency pair across every source that publishes it, and optionally across ' +
         'several countries at once, then report the best and worst quote and the spread between them. ' +
-        'This is what 49-country coverage is actually for: answering "where is this corridor cheapest" ' +
+        'This is what 50-country coverage is actually for: answering "where is this corridor cheapest" ' +
         'in one call instead of twenty. Most pairs are published by a single central bank, in which case ' +
         'this says so rather than reporting a spread of zero. Naming countries costs one upstream request ' +
         'each against a 10-per-minute budget; omitting them costs two in total.',
