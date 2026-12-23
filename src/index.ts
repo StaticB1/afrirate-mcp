@@ -3,6 +3,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { callerKey, countToolCalls, FreeAllowance, keyRequiredMessage, limitMessage } from './access.js';
 import { AfriRateClient } from './afrirate.js';
 import { loadConfig } from './config.js';
+import { CONNECT_PAGE, isBrowserVisit } from './page.js';
 import { createMcpServer, SERVER_NAME, SERVER_VERSION } from './server.js';
 import { WatchStore } from './watches.js';
 
@@ -103,6 +104,11 @@ const httpServer = createServer((req, res) => {
   if (url.pathname === '/mcp') {
     if (req.method === 'POST') {
       void handleMcp(req, res, url);
+      return;
+    }
+    if (isBrowserVisit(req.method, req.headers.accept)) {
+      res.writeHead(302, { location: CONNECT_PAGE, 'cache-control': 'no-store', 'content-length': 0 });
+      res.end();
       return;
     }
     // Stateless mode has no stream to resume and no session to delete.

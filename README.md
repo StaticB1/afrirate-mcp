@@ -18,6 +18,8 @@ A hosted instance is running at:
 https://mcp.afrirate.statotec.com/mcp
 ```
 
+Steps to copy for Claude Code, Codex, Cursor and VS Code: [afrirate.statotec.com/ai-assistants](https://afrirate.statotec.com/ai-assistants).
+
 Point any MCP client that speaks Streamable HTTP at it. **Calling a tool needs an AfriRate API key**;
 a Free-plan key is enough, and it costs nothing at [afrirate.statotec.com/signup](https://afrirate.statotec.com/signup).
 Connecting and listing tools (`initialize`, `tools/list`) still work without one, so a client can show

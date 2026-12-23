@@ -8,6 +8,8 @@
  * and AfriRate meters the usage against their account.
  */
 
+import { CONNECT_PAGE } from './page.js';
+
 const KEY_RE = /^ar_[0-9a-f]{32}$/;
 
 /**
@@ -91,9 +93,8 @@ export class FreeAllowance {
 /** What a keyless caller is told when keyless access is off (AFRIRATE_MCP_KEYLESS=off). */
 export function keyRequiredMessage(): string {
   return (
-    'This server needs an AfriRate API key. Get one at https://afrirate.statotec.com/signup ' +
-    '(the Free plan costs nothing), then connect with https://mcp.afrirate.statotec.com/mcp/<key>, ' +
-    'add ?api_key=<key> to the address, or send "Authorization: Bearer <key>".'
+    'This server needs an AfriRate API key, and the Free plan costs nothing. Get a key and follow the steps ' +
+    `for your assistant at ${CONNECT_PAGE}`
   );
 }
 

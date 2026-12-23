@@ -1,5 +1,6 @@
 import { ResponseCache } from './cache.js';
 import type { Config } from './config.js';
+import { CONNECT_PAGE } from './page.js';
 
 /** Every AfriRate v1 response is wrapped in this envelope. */
 export interface ApiMeta {
@@ -227,7 +228,7 @@ export class AfriRateClient {
       // their own. Say which, because "unauthorized" sent to an agent is unactionable.
       const hint =
         response.status === 401 && this.config.keyOwner === 'caller'
-          ? 'AfriRate rejected your API key: check it is active at https://afrirate.statotec.com/dashboard'
+          ? `AfriRate did not accept your API key. Replace it with an active one: the steps are at ${CONNECT_PAGE}`
           : response.status === 401 && !this.config.apiKey
             ? 'this server has no AFRIRATE_MCP_API_KEY configured'
             : (error?.message ?? response.statusText);
